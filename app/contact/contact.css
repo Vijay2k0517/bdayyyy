@@ -1,0 +1,260 @@
+/* ═══ CONTACT PAGE ═══ */
+.contact-page {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ═══════════════════════════
+   PHOTO FAN SECTION
+   ═══════════════════════════ */
+.photo-fan-section {
+  background: #000;
+  padding: 40px 20px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.fan-wrapper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  perspective: 800px;
+}
+
+.fan-card {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+
+/* Red trapezoid backgrounds via clip-path */
+.fan-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #b71c1c;
+  z-index: 0;
+}
+
+.fan-card img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(80%);
+  transition: filter 0.3s ease;
+}
+
+.fan-card:hover img {
+  filter: grayscale(30%);
+}
+
+/* Side cards - perspective tilt */
+.fan-card-1, .fan-card-5 {
+  width: 120px;
+  height: 260px;
+  clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
+}
+.fan-card-1 {
+  clip-path: polygon(20% 0, 100% 8%, 100% 92%, 0 100%);
+  transform: perspective(500px) rotateY(25deg);
+}
+.fan-card-5 {
+  clip-path: polygon(0 8%, 80% 0, 100% 100%, 0 92%);
+  transform: perspective(500px) rotateY(-25deg);
+}
+
+/* Inner cards */
+.fan-card-2, .fan-card-4 {
+  width: 130px;
+  height: 290px;
+}
+.fan-card-2 {
+  clip-path: polygon(15% 0, 100% 5%, 100% 95%, 0 100%);
+  transform: perspective(500px) rotateY(12deg);
+}
+.fan-card-4 {
+  clip-path: polygon(0 5%, 85% 0, 100% 100%, 0 95%);
+  transform: perspective(500px) rotateY(-12deg);
+}
+
+/* Center card - largest, rounded */
+.fan-card-3 {
+  width: 160px;
+  height: 320px;
+  border-radius: 20px;
+  clip-path: none;
+  z-index: 5;
+  border: 4px solid #b71c1c;
+  box-shadow: 0 10px 40px rgba(183, 28, 28, 0.4);
+}
+.fan-card-3::before {
+  display: none;
+}
+.fan-card-3 img {
+  border-radius: 16px;
+}
+
+/* ═══════════════════════════
+   CONTACT FORM SECTION
+   ═══════════════════════════ */
+.contact-form-section {
+  background: #fff;
+  padding: 50px 30px 60px;
+}
+
+.contact-form-section h2 {
+  text-align: center;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.contact-inner {
+  display: flex;
+  max-width: 900px;
+  margin: 0 auto;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Left — photo + social icons */
+.contact-left {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.contact-photo {
+  width: 220px;
+  height: 260px;
+  border-radius: 16px;
+  border: 5px solid #b71c1c;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  background: #b71c1c;
+}
+.contact-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 16px;
+}
+.social-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  border: 3px solid #b71c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b71c1c;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+  text-decoration: none;
+}
+.social-icon:hover {
+  background: #b71c1c;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(183,28,28,0.35);
+}
+.social-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Right — form */
+.contact-right {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 30px;
+  border: 2px solid #b71c1c;
+  background: #7b1a1a;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 3px rgba(183,28,28,0.25);
+}
+.form-group textarea {
+  border-radius: 18px;
+  min-height: 110px;
+  resize: vertical;
+}
+
+.submit-btn {
+  align-self: center;
+  margin-top: 10px;
+  padding: 12px 50px;
+  border-radius: 30px;
+  border: 2px solid #b71c1c;
+  background: #7b1a1a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.submit-btn:hover {
+  background: #b71c1c;
+  box-shadow: 0 6px 20px rgba(183,28,28,0.4);
+  transform: translateY(-2px);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .fan-card-1, .fan-card-5 { width: 80px; height: 180px; }
+  .fan-card-2, .fan-card-4 { width: 90px; height: 200px; }
+  .fan-card-3 { width: 120px; height: 240px; }
+
+  .contact-inner { flex-direction: column; align-items: center; }
+  .contact-right { width: 100%; }
+}
